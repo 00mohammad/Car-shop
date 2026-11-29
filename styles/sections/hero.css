@@ -69,40 +69,35 @@
   position: absolute;
   top: 0;
   right: 0;
-  transform: translateY(47%);
+  transform: translateY(25%);
 }
 
 /* ----- Ring with label ----- */
 
 .hero__ring-container {
-  position: relative; /* anchor for the rings and the label */
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 150px;
-  height: 150px;
-  margin-top: 5rem;
-  overflow: hidden;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  aspect-ratio: 1;
+  margin-left: 47%;
+  margin-top: 3.5rem;
+  width: 5%;
 }
 
-/* Both rings are stacked in the top-left corner behind the label.
-   Negative z-index sends them behind the container's background; if they
-   vanish, add "isolation: isolate" to .hero__ring-container. */
 .hero__ring--inner,
 .hero__ring--outer {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   z-index: -1;
-  width: 70%;
-  height: 70%;
+  height: 100%;
 }
 
-/* The margins nudge the label away from the exact center of the ring.
-   They are tuned by eye, so re-check them if the ring size changes. */
 .hero__ring-label {
   position: absolute;
+  margin: 0;
   z-index: 1;
-  margin-right: 2.8rem;
-  margin-bottom: 2.5rem;
 }
