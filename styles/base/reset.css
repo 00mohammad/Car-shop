@@ -1,42 +1,76 @@
-* {
+/* ==========================================================================
+   base/reset.css
+   --------------------------------------------------------------------------
+   Minimal reset. Removes default browser spacing and normalizes a few
+   elements so the rest of the stylesheets start from a predictable base.
+   ========================================================================== */
+
+/* ----- Box model and default spacing ----- */
+
+/* Includes pseudo-elements so ::before and ::after also use border-box */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+* {
   margin: 0;
   padding: 0;
 }
 
+/* ----- Document ----- */
+
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth; /* smooth scrolling for #anchor links */
+}
+
+/* Respect the "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
+  min-height: 100dvh; /* accounts for the mobile browser address bar */
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
+/* ----- Media ----- */
+
+/* block removes the small gap under inline images */
 img {
   display: block;
   max-width: 100%;
 }
 
+/* ----- Links ----- */
+
+/* Links inherit color and have no underline; style them per component */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+/* ----- Lists ----- */
 
 ul,
 ol {
   list-style: none;
+}
+
+/* ----- Form controls ----- */
+
+button,
+input,
+textarea,
+select {
+  font: inherit; /* controls use the page font instead of the browser default */
+}
+
+button {
+  cursor: pointer;
 }

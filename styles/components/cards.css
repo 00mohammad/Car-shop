@@ -1,22 +1,21 @@
+/* ==========================================================================
+   components/cards.css
+   --------------------------------------------------------------------------
+   Car cards (featured section) and feature boxes (popular section),
+   desktop styles (default). Tablet and mobile overrides live in
+   responsive.css.
+   ========================================================================== */
+
+/* ----- Shared card base ----- */
+
 .car-card,
 .box-card {
   position: relative;
   overflow: hidden;
 }
 
-.car-card {
-  min-width: 15rem;
-  padding: 24px;
-  border-radius: var(--radius-lg);
-  background: var(--body-color);
-  color: var(--white-color);
-  font-family: "Exo", Arial, sans-serif;
-  background-image: url("../../assets/img/card-background-pattern.png");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-}
-
+/* Shared heading reset. Note: .box-card__price is declared again further
+   down and gets its own negative top margin there. */
 .car-card h3,
 .box-card__brand,
 .box-card__price {
@@ -24,6 +23,35 @@
   font-weight: 500;
 }
 
+/* Shared round action button (arrow icon) used by both card types */
+.car-footer img,
+.box-card__icon {
+  width: 3rem;
+  height: 3rem;
+  padding: 0.8rem;
+  border-radius: 50% 10% 50% 10%;
+  background-color: var(--first-color);
+  cursor: pointer;
+}
+
+/* ----- Car card ----- */
+
+.car-card {
+  min-width: 15rem;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background-color: var(--body-color);
+  background-image: url("../../assets/img/card-background-pattern.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  color: var(--white-color);
+  font-family: "Exo", Arial, sans-serif;
+}
+
+/* Cards 1 to 4 are hidden on desktop. They are revealed in responsive.css:
+   cards 3 and 4 at 1024px and below, cards 1 and 2 at 768px and below.
+   Keep those rules in sync with this one. */
 .car-card:nth-child(1),
 .car-card:nth-child(2),
 .car-card:nth-child(3),
@@ -35,6 +63,7 @@
   margin-left: 25%;
 }
 
+/* Specs: two-column grid of icon + label pairs */
 .car-specs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -45,14 +74,15 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
   color: var(--white-color);
+  font-size: 13px;
 }
 
 .spec img {
   width: 16px;
 }
 
+/* Price + action button row */
 .car-footer {
   display: flex;
   align-items: center;
@@ -61,39 +91,11 @@
 }
 
 .car-footer h3 {
-  margin-top: -10px;
+  margin-top: -10px; /* pulls the price up to align with the button */
   font-weight: 600;
 }
 
-.car-footer img,
-.box-card__icon {
-  width: 3rem;
-  height: 3rem;
-  padding: 0.8rem;
-  border-radius: 50% 10% 50% 10%;
-  background-color: var(--first-color);
-  cursor: pointer;
-}
-
-.box-card__image {
-  position: relative;
-  z-index: 2;
-  margin-top: 2rem;
-  max-width: 100%;
-  height: auto;
-}
-
-.box-card__footer {
-  display: flex;
-  align-items: flex-end;
-  flex-direction: row;
-  gap: clamp(1rem, 5vw, 6rem);
-}
-
-.box-card__price {
-  margin-top: -1rem;
-  font-weight: 500;
-}
+/* ----- Feature box ----- */
 
 .box-card {
   min-height: 100%;
@@ -103,6 +105,7 @@
   margin-top: 20%;
 }
 
+/* Background image centered behind the box content */
 .box-card__background {
   position: absolute;
   top: 50%;
@@ -110,4 +113,23 @@
   z-index: 1;
   width: 100%;
   transform: translate(-50%, -50%);
+}
+
+/* Product image sits above the background */
+.box-card__image {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  height: auto;
+  margin-top: 2rem;
+}
+
+.box-card__footer {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1rem, 5vw, 6rem); /* scales with the viewport, 1rem to 6rem */
+}
+
+.box-card__price {
+  margin-top: -1rem;
 }

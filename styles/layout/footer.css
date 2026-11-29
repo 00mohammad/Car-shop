@@ -1,10 +1,20 @@
+/* ==========================================================================
+   layout/footer.css
+   --------------------------------------------------------------------------
+   Desktop footer styles (default). Tablet and mobile overrides live in
+   responsive.css.
+   ========================================================================== */
+
+/* ----- Footer container ----- */
+
 .site-end {
-  position: relative;
+  position: relative; /* anchor for the absolutely positioned decorations */
   padding: 60px 20px 0;
   color: var(--white-color);
   font-family: "Exo", Arial, sans-serif;
 }
 
+/* Footer links inherit color and have no underline by default */
 .site-end a {
   color: inherit;
   text-decoration: none;
@@ -20,27 +30,36 @@
   margin: 0 auto;
 }
 
+/* ----- Decorative shapes ----- */
+
 .footer__decoration--top,
 .footer__decoration--bottom {
   position: absolute;
+  top: 0;
 }
 
 .footer__decoration--top {
-  top: 0;
   left: 0;
 }
 
 .footer__decoration--bottom {
-  top: 0;
   right: 0;
 }
+
+/* Hidden on desktop; shown on tablet in responsive.css */
+.footer__decoration--right,
+.footer__decoration--left {
+  display: none;
+}
+
+/* ----- Brand (logo + short description) ----- */
 
 .brand-block {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-left: 6%;
   margin-bottom: -1%;
+  margin-left: 6%;
 }
 
 .brand-block h2 {
@@ -49,12 +68,17 @@
   font-weight: 600;
 }
 
+/* The negative bottom margin pulls the link columns up next to the text.
+   Percentages are relative to the parent's width, so this is fragile:
+   if the layout shifts, adjust or replace it with a grid layout. */
 .brand-text {
   max-width: 220px;
-  margin-left: 7rem;
   margin-bottom: -11%;
+  margin-left: 7rem;
   color: var(--text-color-light);
 }
+
+/* ----- Link columns ----- */
 
 .links-wrapper {
   display: flex;
@@ -69,8 +93,8 @@
 
 .links-col h2 {
   margin-bottom: 15px;
-  font-size: 18px;
   color: var(--white-color);
+  font-size: 18px;
 }
 
 .links-col p,
@@ -78,13 +102,15 @@
   display: block;
   margin: 8px 0;
   color: var(--text-color-light);
-  text-decoration: none;
   transition: color 0.3s;
 }
 
-.links-col a:hover {
+.links-col a:hover,
+.links-col a:focus-visible {
   color: var(--first-color);
 }
+
+/* ----- Social icons ----- */
 
 .social-group {
   display: flex;
@@ -99,7 +125,6 @@
   transition: transform 0.3s;
 }
 
-.footer__decoration--right,
-.footer__decoration--left {
-  display: none;
+.social-group img:hover {
+  transform: scale(1.1);
 }

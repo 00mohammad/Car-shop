@@ -1,13 +1,41 @@
+/* ==========================================================================
+   base/variables.css
+   --------------------------------------------------------------------------
+   Design tokens (CSS custom properties). Change a value here and it updates
+   everywhere it is used. This file must be imported before every file that
+   uses these variables.
+   ========================================================================== */
+
 :root {
-  --first-color: hsl(220, 67%, 56%);
-  --text-color: hsl(210, 12%, 74%);
-  --text-color-light: hsl(225, 4%, 55%);
-  --white-color: hsl(0, 0%, 100%);
-  --body-color: hsl(240, 8%, 4%);
+  /* ----- Colors ----- */
+  --first-color: hsl(220, 67%, 56%); /* brand blue: links, buttons, accents */
+  --body-color: hsl(240, 8%, 4%); /* page background */
+  --white-color: hsl(0, 0%, 100%); /* headings and primary text */
+  --text-color: hsl(210, 12%, 74%); /* body text */
+  --text-color-light: hsl(
+    225,
+    4%,
+    55%
+  ); /* secondary text. Despite the name, this is the dimmer of the two text colors */
+
+  /* ----- Mobile menu ----- */
+  --mobile-menu-bg: #0b0b0b; /* background of the full-screen menu */
+
+  /* ----- Shadows ----- */
   --shadow-soft: rgba(7, 10, 18, 0.25);
+
+  /* ----- Typography ----- */
+  --font-body: "Poppins", Arial, sans-serif;
+  --font-heading: "Exo", Arial, sans-serif;
+
+  /* ----- Radius ----- */
   --radius-lg: 24px;
   --radius-md: 12px;
   --radius-sm: 8px;
+
+  /* ----- Layout ----- */
   --content-max-width: 1200px;
+
+  /* ----- Motion ----- */
   --transition-fast: 0.2s ease;
 }

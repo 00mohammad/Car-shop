@@ -1,27 +1,45 @@
+/* ==========================================================================
+   base/global.css
+   --------------------------------------------------------------------------
+   Page-level defaults, shared layout helpers and utilities.
+   ========================================================================== */
+
+/* ----- Page defaults ----- */
+
 body {
-  font-family: "Poppins", Arial, sans-serif;
   background-color: var(--body-color);
   color: var(--white-color);
+  font-family: "Poppins", Arial, sans-serif;
   line-height: 1.6;
 }
 
+/* The negative margin pulls the content up under the 500px desktop header.
+   On mobile the header is shorter, so responsive.css compensates with
+   .hero-content { margin-top: 30% }. Change both together. */
 main {
   margin-top: -7rem;
-  background: var(--body-color);
+  background-color: var(--body-color);
 }
 
+/* Positioned ancestors for absolutely placed decorations inside each section */
 section,
 footer,
 header {
   position: relative;
 }
 
+/* ----- Keyboard focus ----- */
+
+/* One visible focus style for every link and button (keyboard users only) */
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--first-color);
   outline-offset: 4px;
 }
 
+/* ----- Utilities ----- */
+
+/* Hides an element no matter what other rules say. Use sparingly. */
 .hidden {
   display: none !important;
 }

@@ -1,12 +1,30 @@
+/* ==========================================================================
+   sections/popular.css
+   --------------------------------------------------------------------------
+   Popular section, desktop styles (default).
+   Responsive behavior (see responsive.css):
+     - 769px to 960px: .boxes becomes 2 columns
+     - 768px and below: .boxes becomes 1 column
+     - 1024px and below: .brand-logos becomes a 3-column grid
+   ========================================================================== */
+
+
+/* ----- Feature boxes: 3-column grid ----- */
+
 .boxes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* minmax(0, ...) lets cards shrink */
+  gap: 2rem;
   width: min(100%, var(--content-max-width));
   margin: 0 auto;
   padding: 8rem 2rem 5rem;
-  gap: 2rem;
 }
 
+
+/* ----- Car brand logos row ----- */
+
+/* Vertical margins are percentages of the parent's width, so the spacing
+   changes with screen size. Prefer rem units if you want a fixed gap. */
 .brand-logos {
   display: flex;
   align-items: center;

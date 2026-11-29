@@ -1,9 +1,24 @@
+/* ==========================================================================
+   sections/offers.css
+   --------------------------------------------------------------------------
+   Offer section, desktop styles (default). Mobile overrides live in
+   responsive.css.
+
+   Layering (back to front):
+     .offer__background-image   z-index 1
+     .offer__container          z-index 2
+   ========================================================================== */
+
+/* ----- Section wrapper ----- */
+
 .offer {
-  position: relative;
+  position: relative; /* anchor for the background image */
   display: flex;
   justify-content: center;
   background-color: var(--body-color);
 }
+
+/* ----- Background image (vertically centered behind the card) ----- */
 
 .offer__background-image {
   position: absolute;
@@ -11,12 +26,15 @@
   z-index: 1;
   width: 100%;
   transform: translateY(-50%);
-  pointer-events: none;
+  pointer-events: none; /* clicks pass through to the content above */
 }
 
+/* Mobile-only version; shown in responsive.css */
 .offer__background-image--mobile {
   display: none;
 }
+
+/* ----- Content card ----- */
 
 .offer__container {
   position: relative;
@@ -31,6 +49,8 @@
   border-radius: 28px;
 }
 
+/* ----- Text column ----- */
+
 .offer__content {
   display: flex;
   flex: 1;
@@ -43,8 +63,8 @@
 .offer__title {
   margin-bottom: 20px;
   font-size: 34px;
-  line-height: 1.4;
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .offer__desc {
@@ -54,6 +74,8 @@
   font-size: 16px;
   line-height: 1.9;
 }
+
+/* ----- Image column ----- */
 
 .offer__image {
   position: relative;
@@ -68,6 +90,9 @@
   height: auto;
 }
 
+/* Desktop / mobile image swap. These use class selectors on purpose:
+   a rule like ".offer__image img { display: block }" would be more specific
+   and would stop the mobile image from being hidden. */
 .offer__car-image {
   display: block;
 }

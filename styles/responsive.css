@@ -1,9 +1,33 @@
-/* ========================================
-   Tablet & Small Laptop
-   ======================================== */
+/* ==========================================================================
+   responsive.css
+   --------------------------------------------------------------------------
+   Desktop-first overrides. This file must be the LAST @import in main.css
+   so these rules win over the desktop styles.
+
+   Breakpoint order (largest to smallest):
+     1. max-width: 1024px   Tablet & small laptop
+     2. 769px - 960px       Tablet (range only, does not overlap with 768)
+     3. max-width: 768px    Mobile & small tablet
+     4. max-width: 425px    Large phones
+     5. max-width: 375px    Small phones
+
+   Image paths: this file lives in /styles, so assets are reached with
+   "../assets/...". (Desktop header.css lives in /styles/layout, which is
+   why it uses "../../assets/...".)
+   ========================================================================== */
+
+:root {
+  /* Background of the full-screen mobile menu */
+  --mobile-menu-bg: #0b0b0b;
+}
+
+
+/* ==========================================================================
+   1. Tablet & small laptop (max-width: 1024px)
+   ========================================================================== */
 
 @media (max-width: 1024px) {
-  /* Featured Cars */
+  /* ----- Featured cars: horizontal scroll row ----- */
 
   .cars {
     display: flex;
@@ -18,12 +42,13 @@
     min-width: 20rem;
   }
 
+  /* Cards 3 and 4 stay visible in the scroll row */
   .car-card:nth-child(3),
   .car-card:nth-child(4) {
     display: block;
   }
 
-  /* Section Heading */
+  /* ----- Section heading ----- */
 
   .text-top {
     max-width: 95%;
@@ -31,17 +56,17 @@
     padding: 0.5rem;
   }
 
-  /* Footer */
+  /* ----- Footer: links and brand ----- */
 
   .links-wrapper {
-    margin-left: 0;
-    gap: 2rem;
     flex-wrap: wrap;
+    gap: 2rem;
+    margin-left: 0;
   }
 
   .links-col {
-    min-width: 0;
     flex: 1 1 10rem;
+    min-width: 0;
   }
 
   .brand-text {
@@ -58,20 +83,20 @@
     margin-bottom: -2%;
   }
 
-  /* Car Icons */
+  /* ----- Footer: car brand icons ----- */
 
   .brand-logos {
     display: grid;
     grid-template-columns: repeat(3, auto);
     align-items: center;
+    align-content: center;
     justify-items: center;
     justify-content: center;
-    align-content: center;
     gap: 4rem;
     margin: 54% 0 5%;
   }
 
-  /* Decorative Shapes */
+  /* ----- Footer: decorative shapes ----- */
 
   .footer__decoration--right {
     display: block;
@@ -85,33 +110,47 @@
   }
 }
 
-/* ========================================
-   Mobile & Tablet
-   ======================================== */
+
+/* ==========================================================================
+   2. Tablet range (769px - 960px)
+   Placed before the 768px block; the two ranges never overlap.
+   ========================================================================== */
+
+@media (min-width: 769px) and (max-width: 960px) {
+  .boxes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* ==========================================================================
+   3. Mobile & small tablet (max-width: 768px)
+   ========================================================================== */
 
 @media (max-width: 768px) {
-  /* Header */
+
+  /* ----- Header ----- */
 
   header {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: space-around;
-    align-items: stretch;
+    position: relative; /* anchor for any absolutely positioned children */
+    display: block;
+    height: auto;       /* overrides the fixed desktop height */
+    background-image: url("../assets/img/hero-shape-big.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: left top;
   }
 
-  .hamburger {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: center;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    margin-right: -2rem;
-  }
-
+  /* Logo row. z-index keeps the logo and the hamburger/close button
+     above the full-screen menu when it is open. */
   .logo {
-    height: 80px;
-    justify-content: flex-start;
+    position: relative;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    padding: 0.75rem 1rem;
   }
 
   .header__logo-image {
@@ -120,74 +159,85 @@
     margin: 0;
   }
 
+  /* Decorative wrapper is not used on mobile */
   .header__mobile-decoration-wrapper {
     display: none;
   }
 
-  /* Mobile Navigation */
-
-  header {
-    display: flex;
-    justify-content: space-around;
-    align-items: baseline;
-    background-image: url(/assets/img/hero-shape-big.png);
-    background-repeat: no-repeat;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-content: stretch;
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    height: auto;
-  }
-
-  .logo a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: nowrap;
-    gap: 31rem;
-  }
-
-  .header__logo-content {
-    align-items: center;
-  }
+  /* ----- Hamburger button ----- */
 
   .hamburger {
     display: flex;
     flex-direction: column;
     justify-content: center;
     width: 34px;
+    height: 34px;
     margin: 0;
-    background-color: white;
+    background: transparent;
   }
 
-  /* Navigation */
+  .hamburger:focus-visible {
+    outline: 2px solid var(--first-color);
+    outline-offset: 4px;
+  }
 
+  .hamburger .bar {
+    transition:
+      transform 0.3s ease,
+      opacity 0.2s ease;
+  }
+
+  /* Hamburger -> "X".
+     Bars are 4px tall with 3px margin top and bottom, so their centers
+     are 10px apart. If you change bar height or margin, update the 10px. */
+  .hamburger[aria-expanded="true"] .bar:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+  }
+
+  .hamburger[aria-expanded="true"] .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger[aria-expanded="true"] .bar:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+  }
+
+  /* ----- Full-screen navigation menu ----- */
+
+  /* The menu is fixed to the viewport, so nav needs no positioning */
   nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    display: block;
-    z-index: 1000;
+    position: static;
   }
 
   .header-links {
-    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0;
+    justify-content: center;
+    gap: 1rem;
     width: 100%;
+    height: 100vh;
+    height: 100dvh; /* accounts for the mobile browser address bar */
     margin: 0;
-    padding: 1rem 0;
-    background-color: var(--text-color-light);
+    padding: 0;
+    background-color: var(--mobile-menu-bg);
+
+    /* Closed state: off-screen to the right.
+       visibility:hidden also removes hidden links from the tab order. */
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+      transform 0.35s ease,
+      visibility 0.35s;
   }
 
+  /* Open state: slides in from right to left */
   .header-links.is-open {
-    display: flex;
+    transform: translateX(0);
+    visibility: visible;
   }
 
   .header-links li {
@@ -198,12 +248,20 @@
   .header-links a {
     display: block;
     width: 100%;
-    padding: 1rem;
+    padding: 1rem;      /* comfortable touch target (44px+ tall) */
+    font-size: 1.5rem;
     text-align: center;
-    font-size: 16px;
   }
 
-  /* Hero Section */
+  /* NOTE: page scroll is NOT locked while the menu is open, because
+     navigation.js closes the menu on scroll. Do not add
+     "body { overflow: hidden }" here, or the scroll-to-close would never fire. */
+
+  /* ----- Hero section ----- */
+
+  .hero-content {
+    margin-top: 30%;
+  }
 
   .hero-title {
     margin-top: 10%;
@@ -216,12 +274,6 @@
     font-size: 1rem;
   }
 
-  .header__background-shape--mobile {
-    display: block;
-    margin-top: 25rem;
-    margin-left: 32rem;
-  }
-
   .hero__side-decoration--mobile {
     position: absolute;
     top: 50%;
@@ -231,8 +283,7 @@
     height: auto;
   }
 
-  /* Home Section */
-
+  /* Swap desktop car image for the mobile one */
   .hero__car-image {
     display: none;
   }
@@ -245,7 +296,7 @@
     gap: clamp(1rem, 8vw, 2.5rem);
   }
 
-  /* About Section */
+  /* ----- About section ----- */
 
   .about-container {
     display: flex;
@@ -261,6 +312,7 @@
     padding-bottom: 0;
   }
 
+  /* Swap desktop interior image for the mobile one */
   .about__interior-image {
     display: none;
   }
@@ -309,56 +361,9 @@
     margin-top: 1rem;
   }
 
-  /* Featured Cars */
+  /* ----- Popular / features section ----- */
 
-  .text-top {
-    max-width: 100%;
-    margin: 2rem auto 0;
-    padding: 1.5rem 1rem;
-  }
-
-  .hero__ring-label {
-    margin-bottom: 3rem;
-  }
-
-  .car-info {
-    margin-bottom: 3rem;
-    font-size: 0.8rem;
-  }
-
-  .hero__ring-container {
-    margin-left: 5rem;
-  }
-
-  .cars {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    margin: 0;
-    padding: 1rem 0;
-  }
-
-  .cars::-webkit-scrollbar {
-    display: none;
-  }
-
-  .car-card {
-    flex: 0 0 90%;
-    min-width: 0;
-    margin: 0 5%;
-    scroll-snap-align: center;
-  }
-
-  .car-card:nth-child(1),
-  .car-card:nth-child(2) {
-    display: block;
-  }
-
-  /* General Cards */
-
+  /* Swap desktop image for the mobile one */
   .popular-features__image--desktop {
     display: none;
   }
@@ -384,8 +389,52 @@
     margin-inline: auto;
   }
 
-  /* Body Images */
+  /* ----- Featured cars: snap-scrolling carousel ----- */
 
+  .text-top {
+    max-width: 100%;
+    margin: 2rem auto 0;
+    padding: 1.5rem 1rem;
+  }
+
+  .hero__ring-label {
+    margin-bottom: 3rem;
+  }
+
+  .hero__ring-container {
+    margin-left: 5rem;
+  }
+
+  .car-info {
+    margin-bottom: 3rem;
+    font-size: 0.8rem;
+  }
+
+  .cars {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin: 0;
+    padding: 1rem 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .cars::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+  }
+
+  .car-card {
+    flex: 0 0 90%;
+    min-width: 0;
+    margin: 0 5%;
+    scroll-snap-align: center;
+  }
+
+  /* ----- Offer section ----- */
+
+  /* Swap desktop background for the mobile one */
   .offer__background-image {
     display: none;
   }
@@ -398,8 +447,6 @@
     width: min(30rem, 100%);
     max-width: 100%;
   }
-
-  /* Offer Section */
 
   .offer__container {
     display: flex;
@@ -425,6 +472,7 @@
     width: 60%;
   }
 
+  /* Swap desktop car image for the mobile one */
   .offer__car-image {
     display: none;
   }
@@ -434,13 +482,13 @@
     max-width: 100%;
   }
 
-  /* Footer */
+  /* ----- Footer ----- */
 
   .links-wrapper {
     display: flex;
     flex-direction: column;
-    width: 100%;
     gap: 1.5rem;
+    width: 100%;
     margin-left: 0;
   }
 
@@ -457,58 +505,32 @@
     padding: 0;
   }
 
-  /* Decorative Shapes */
-
+  /* Decorative shapes are hidden on mobile */
   .footer__decoration--top,
   .footer__decoration--bottom,
   .footer__decoration--left,
   .footer__decoration--right {
     display: none;
   }
-
-  .footer__decoration--top {
-    top: -40px;
-    left: -40px;
-    width: 260px;
-  }
-
-  .footer__decoration--bottom {
-    right: -40px;
-    bottom: -40px;
-    width: 260px;
-  }
-
-  .popular-features__image--desktop {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .hero-content {
-    margin-top: 30%;
-  }
 }
+
+
+/* ==========================================================================
+   4. Large phones (max-width: 425px)
+   ========================================================================== */
 
 @media (max-width: 425px) {
-  .hero-content {
-    margin-top: 30%;
-  }
-
+  /* Use the mobile version of the header background shape */
   header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: nowrap;
     padding-top: 10px;
-    background-image: url(./assets/img/hero-shape-big-mobile.png);
-    display: block;
-    height: auto;
+    background-image: url("../assets/img/hero-shape-big-mobile.png");
   }
 }
 
-/* ========================================
-   Small Mobile
-   ======================================== */
+
+/* ==========================================================================
+   5. Small phones (max-width: 375px)
+   ========================================================================== */
 
 @media (max-width: 375px) {
   .featured-cars h2 {
@@ -522,30 +544,16 @@
   .featured-cars__filters img {
     margin-right: 1rem;
   }
-
-  .hero-content {
-    margin-top: 30%;
-  }
-
-  header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: nowrap;
-    padding-top: 10px;
-    background-image: url(./assets/img/hero-shape-big-mobile.png);
-    display: block;
-    height: auto;
-  }
 }
 
-/* ========================================
-   Tablet: 769px – 960px
-   ======================================== */
 
-@media (min-width: 769px) and (max-width: 960px) {
-  .boxes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* ==========================================================================
+   Accessibility: respect "reduce motion" system setting
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .header-links,
+  .hamburger .bar {
+    transition: none;
   }
 }

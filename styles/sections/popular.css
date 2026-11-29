@@ -1,23 +1,64 @@
+/* ==========================================================================
+   sections/featured.css
+   --------------------------------------------------------------------------
+   Featured cars section, desktop styles (default). Tablet and mobile
+   overrides live in responsive.css.
+   ========================================================================== */
+
+/* ----- Section heading ----- */
+
+/* Margins and max-width are percentages of the parent's width, so the
+   heading shifts as the viewport changes. Tablet and mobile override this
+   in responsive.css. */
 .text-top {
   max-width: 24%;
   margin-top: 12%;
   margin-left: 40%;
   padding: 2rem;
-  text-align: center;
-  font-size: 1.5rem;
   font-family: "Exo", Arial, sans-serif;
+  font-size: 1.5rem;
   font-weight: 500;
+  text-align: center;
 }
 
+/* ----- Featured cars section ----- */
+
+.featured-cars {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.featured-cars h2 {
+  padding: 3rem;
+}
+
+.featured-cars__filters {
+  margin-left: 2rem;
+}
+
+.featured-cars__filters img {
+  margin-right: 1rem;
+}
+
+/* ----- Car cards list ----- */
+
+/* Wraps on desktop; becomes a horizontal scroll row on tablet and a
+   snap-scrolling carousel on mobile (see responsive.css). */
 .cars {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 4rem;
   margin-top: 0;
   padding: 2rem;
 }
+
+/* ----- Popular features image -----
+   These rules belong to the Popular section. Consider moving them to
+   popular.css so each file only styles its own section. */
 
 .popular-features {
   display: flex;
@@ -31,25 +72,7 @@
   height: auto;
 }
 
+/* Mobile-only version of the image; shown in responsive.css */
 .popular-features__image--mobile {
   display: none;
-}
-
-.featured-cars {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-wrap: nowrap;
-}
-
-.featured-cars h2 {
-  padding: 3rem;
-}
-
-.featured-cars__filters {
-  margin-left: 2rem;
-}
-
-.featured-cars__filters img {
-  margin-right: 1rem;
 }

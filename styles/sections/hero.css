@@ -1,8 +1,23 @@
+/* ==========================================================================
+   sections/hero.css
+   --------------------------------------------------------------------------
+   Hero section, desktop styles (default). Mobile overrides live in
+   responsive.css.
+   ========================================================================== */
+
+/* ----- Hero content (centered column) ----- */
+
 .hero-content {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+/* Spacing is controlled by the container, so headings carry no margin */
+.hero-title,
+.hero-subtitle {
+  margin: 0;
 }
 
 .car-info {
@@ -13,10 +28,7 @@
   color: var(--text-color);
 }
 
-.hero-title,
-.hero-subtitle {
-  margin: 0;
-}
+/* ----- Feature items row ----- */
 
 .items {
   display: flex;
@@ -49,24 +61,33 @@
   color: var(--text-color);
 }
 
+/* ----- Side decoration ----- */
+
+/* Positioned against the nearest positioned ancestor. If it lands in the
+   wrong place, check which parent has position: relative. */
 .hero__side-decoration {
   position: absolute;
-  right: 0;
   top: 0;
+  right: 0;
   transform: translateY(47%);
 }
 
+/* ----- Ring with label ----- */
+
 .hero__ring-container {
-  position: relative;
+  position: relative; /* anchor for the rings and the label */
   display: flex;
+  align-items: center;
+  justify-content: center;
   width: 150px;
   height: 150px;
   margin-top: 5rem;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
 
+/* Both rings are stacked in the top-left corner behind the label.
+   Negative z-index sends them behind the container's background; if they
+   vanish, add "isolation: isolate" to .hero__ring-container. */
 .hero__ring--inner,
 .hero__ring--outer {
   position: absolute;
@@ -77,6 +98,8 @@
   height: 70%;
 }
 
+/* The margins nudge the label away from the exact center of the ring.
+   They are tuned by eye, so re-check them if the ring size changes. */
 .hero__ring-label {
   position: absolute;
   z-index: 1;

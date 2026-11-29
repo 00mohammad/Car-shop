@@ -1,27 +1,42 @@
+/* ==========================================================================
+   sections/about.css
+   --------------------------------------------------------------------------
+   About section, desktop styles (default). Mobile overrides live in
+   responsive.css.
+   ========================================================================== */
+
+/* ----- Section container ----- */
+
 .about-container {
-  position: relative;
+  position: relative; /* anchor for the background decoration */
   display: flex;
   align-items: center;
   gap: 4rem;
   padding: 5rem 0;
 }
 
+/* ----- Images (left column) ----- */
+
 .about-images {
-  position: relative;
+  position: relative; /* anchor for the stat card */
   display: inline-block;
-  padding-bottom: 70px;
+  padding-bottom: 70px; /* room for the stat card overlapping the image */
 }
 
 .about__interior-image {
   display: block;
   width: 35rem;
+  max-width: 100%; /* prevents overflow on narrow desktop/tablet widths */
   height: auto;
   border-radius: var(--radius-md);
 }
 
+/* Mobile-only version of the image; shown in responsive.css */
 .about__interior-image--mobile {
   display: none;
 }
+
+/* ----- Stat card (overlaps the bottom-right corner of the image) ----- */
 
 .about__stat-card-image {
   position: absolute;
@@ -31,6 +46,7 @@
   width: 14rem;
 }
 
+/* Text layered on top of the stat card image */
 .stat {
   position: absolute;
   right: 35px;
@@ -51,12 +67,12 @@
 }
 
 .stat p {
-  margin: 0;
-  margin-top: 0;
-  margin-right: 12px;
+  margin: 0 12px 0 0; /* only the right margin is used */
   color: var(--text-color);
   font-size: 13px;
 }
+
+/* ----- Text content (right column) ----- */
 
 .about-content {
   max-width: 480px;
@@ -64,20 +80,24 @@
 
 .about-content h2 {
   max-width: 100%;
-  font-size: 1.5rem;
   color: var(--white-color);
-  font-weight: normal;
+  font-size: 1.5rem;
+  font-weight: 400;
 }
 
+/* line-height 1.2 is tight for body text; 1.5 would read more comfortably */
 .about-content p {
   max-width: 97%;
   margin-bottom: 2rem;
   color: var(--text-color);
   font-size: 1rem;
   line-height: 1.2;
-  font-weight: normal;
 }
 
+/* ----- Background decoration ----- */
+
+/* Sits behind the content (negative z-index). If it disappears, check that
+   no ancestor has its own opaque background. */
 .about__background-decoration {
   position: absolute;
   bottom: -50%;
