@@ -19,7 +19,7 @@
   ); /* secondary text. Despite the name, this is the dimmer of the two text colors */
 
   /* ----- Mobile menu ----- */
-  --mobile-menu-bg: #0b0b0b; /* background of the full-screen menu */
+  --mobile-menu-bg: #e6e6e6; /* background of the full-screen menu */
 
   /* ----- Shadows ----- */
   --shadow-soft: rgba(7, 10, 18, 0.25);

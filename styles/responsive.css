@@ -16,12 +16,6 @@
    why it uses "../../assets/...".)
    ========================================================================== */
 
-:root {
-  /* Background of the full-screen mobile menu */
-  --mobile-menu-bg: #0b0b0b;
-}
-
-
 /* ==========================================================================
    1. Tablet & small laptop (max-width: 1024px)
    ========================================================================== */
@@ -110,7 +104,6 @@
   }
 }
 
-
 /* ==========================================================================
    2. Tablet range (769px - 960px)
    Placed before the 768px block; the two ranges never overlap.
@@ -122,19 +115,17 @@
   }
 }
 
-
 /* ==========================================================================
    3. Mobile & small tablet (max-width: 768px)
    ========================================================================== */
 
 @media (max-width: 768px) {
-
   /* ----- Header ----- */
 
   header {
     position: relative; /* anchor for any absolutely positioned children */
     display: block;
-    height: auto;       /* overrides the fixed desktop height */
+    height: auto; /* overrides the fixed desktop height */
     background-image: url("../assets/img/hero-shape-big.png");
     background-repeat: no-repeat;
     background-size: cover;
@@ -170,8 +161,8 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 24px;
+    height: 28px;
     margin: 0;
     background: transparent;
   }
@@ -248,9 +239,22 @@
   .header-links a {
     display: block;
     width: 100%;
-    padding: 1rem;      /* comfortable touch target (44px+ tall) */
+    padding: 1rem; /* comfortable touch target (44px+ tall) */
     font-size: 1.5rem;
     text-align: center;
+  }
+
+  /* Hide the logo while the menu is open (only the X button remains) */
+  .logo:has(.hamburger[aria-expanded="true"]) .header__logo-content {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* Smooth fade-out animation for the logo */
+  .header__logo-content {
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
   }
 
   /* NOTE: page scroll is NOT locked while the menu is open, because
@@ -276,7 +280,7 @@
 
   .hero__side-decoration--mobile {
     position: absolute;
-    top: 50%;
+    top: 30%;
     right: 0;
     display: block;
     max-width: 90vw;
@@ -303,7 +307,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin: 0;
+    margin-top: 3.5rem;
     padding: 1rem;
   }
 
@@ -320,7 +324,7 @@
   .about__interior-image--mobile {
     display: block;
     width: 100%;
-    max-width: 20rem;
+    max-width: 25rem;
     border-radius: var(--radius-md);
   }
 
@@ -341,7 +345,7 @@
     margin-top: 0;
     margin-right: 0;
     color: var(--text-color);
-    font-size: 13px;
+    font-size: 11px;
     text-align: center;
   }
 
@@ -395,14 +399,6 @@
     max-width: 100%;
     margin: 2rem auto 0;
     padding: 1.5rem 1rem;
-  }
-
-  .hero__ring-label {
-    margin-bottom: 3rem;
-  }
-
-  .hero__ring-container {
-    margin-left: 5rem;
   }
 
   .car-info {
@@ -514,7 +510,6 @@
   }
 }
 
-
 /* ==========================================================================
    4. Large phones (max-width: 425px)
    ========================================================================== */
@@ -525,8 +520,16 @@
     padding-top: 10px;
     background-image: url("../assets/img/hero-shape-big-mobile.png");
   }
-}
 
+  .hero__ring-container {
+    width: 30%;
+    margin-left: 34%;
+  }
+
+  .hero__side-decoration {
+    display: none;
+  }
+}
 
 /* ==========================================================================
    5. Small phones (max-width: 375px)
@@ -545,7 +548,6 @@
     margin-right: 1rem;
   }
 }
-
 
 /* ==========================================================================
    Accessibility: respect "reduce motion" system setting
