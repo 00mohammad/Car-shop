@@ -12,8 +12,9 @@
    in responsive.css. */
 .text-top {
   max-width: 24%;
-  margin-top: 12%;
+  margin-top: 72px;
   margin-left: 40%;
+  margin-bottom: 64px;
   padding: 2rem;
   font-family: "Exo", Arial, sans-serif;
   font-size: 1.5rem;
@@ -96,4 +97,25 @@
 .cars-swiper .swiper-pagination-bullet-active {
   background: var(--first-color);
   opacity: 1;
+}
+
+.cars-swiper {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 0 1rem 64px;     /* جای خالی زیر کارت‌ها */
+  overflow: hidden;
+}
+
+.cars-swiper .swiper-pagination {
+  bottom: 16px;             /* وسط همان 64px خالی */
+}
+
+.cars-swiper .swiper-pagination-bullet-active {
+  background: var(--first-color);
+  opacity: 1;
+}
+
+.cars-swiper .swiper-pagination {
+  position: static;
+  margin-top: 48px;
 }
