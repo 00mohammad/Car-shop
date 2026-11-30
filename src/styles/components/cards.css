@@ -1,9 +1,9 @@
 /* ==========================================================================
    components/cards.css
    --------------------------------------------------------------------------
-   Car cards (featured section) and feature boxes (popular section),
-   desktop styles (default). Tablet and mobile overrides live in
-   responsive.css.
+   Car cards (popular section, inside Swiper) and box cards (featured
+   section). Desktop styles are the default. Tablet and mobile overrides
+   live in responsive.css.
    ========================================================================== */
 
 /* ----- Shared card base ----- */
@@ -14,8 +14,6 @@
   overflow: hidden;
 }
 
-/* Shared heading reset. Note: .box-card__price is declared again further
-   down and gets its own negative top margin there. */
 .car-card h3,
 .box-card__brand,
 .box-card__price {
@@ -23,8 +21,7 @@
   font-weight: 500;
 }
 
-/* Shared round action button (arrow icon) used by both card types */
-.car-footer img,
+/* Round action button of the featured box cards */
 .box-card__icon {
   width: 3rem;
   height: 3rem;
@@ -34,12 +31,15 @@
   cursor: pointer;
 }
 
-/* ----- Car card ----- */
+/* ----- Car card (popular section) ----- */
 
 .car-card {
-  min-width: 15rem;
-  padding: 24px;
-  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 100%;
+  padding: 18px;
+  border-radius: 1.25rem;
   background-color: var(--body-color);
   background-image: url("../../assets/img/card-background-pattern.png");
   background-repeat: no-repeat;
@@ -49,25 +49,35 @@
   font-family: "Exo", Arial, sans-serif;
 }
 
-/* Cards 1 to 4 are hidden on desktop. They are revealed in responsive.css:
-   cards 3 and 4 at 1024px and below, cards 1 and 2 at 768px and below.
-   Keep those rules in sync with this one. */
-.car-card:nth-child(1),
-.car-card:nth-child(2),
-.car-card:nth-child(3),
-.car-card:nth-child(4) {
-  display: none;
+.car-card h3 {
+  font-size: 1.25rem;
+}
+
+/* Model name under the brand (e.g. "Taycan") */
+.car-card__model {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--text-color, #8a90a2);
 }
 
 .car-card__brand-image {
-  margin-left: 25%;
+  display: block;
+  width: 100%;
+  height: 90px;
+  margin: 8px 0;
+  object-fit: contain;
 }
 
-/* Specs: two-column grid of icon + label pairs */
+/* Specs: two items per row, the third wraps to the next line */
 .car-specs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 22px 0;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 8px 16px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
 }
 
 .spec {
@@ -75,27 +85,46 @@
   align-items: center;
   gap: 8px;
   color: var(--white-color);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .spec img {
   width: 16px;
+  height: 16px;
 }
 
-/* Price + action button row */
+/* Price + corner button row, pushed to the bottom so cards align */
 .car-footer {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 4.2rem;
+  gap: 1rem;
+  margin-top: auto;
 }
 
-.car-footer h3 {
-  margin-top: -10px; /* pulls the price up to align with the button */
+.car-price {
+  margin: 0;
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
-/* ----- Feature box ----- */
+/* Blue square button stuck to the bottom-right corner of the card */
+.car-footer__btn {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 -18px -18px 0; /* same as the card padding */
+  border-top-left-radius: 1.25rem;
+  background-color: var(--first-color);
+}
+
+.car-footer__btn img {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ----- Box card (featured section) ----- */
 
 .box-card {
   min-height: 100%;

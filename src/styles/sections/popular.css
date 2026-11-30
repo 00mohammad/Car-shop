@@ -76,3 +76,24 @@
 .popular-features__image--mobile {
   display: none;
 }
+
+.cars-swiper {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 0 1rem 48px;
+  overflow: hidden;
+}
+
+.cars-swiper .swiper-slide {
+  height: auto;
+}
+
+.cars-swiper .swiper-pagination-bullet {
+  background: #8a90a2;
+  opacity: 0.6;
+}
+
+.cars-swiper .swiper-pagination-bullet-active {
+  background: var(--first-color);
+  opacity: 1;
+}

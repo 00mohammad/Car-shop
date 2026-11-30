@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,14 +8,18 @@
       name="description"
       content="Explore Elecar's responsive showcase of luxury electric cars and their features."
     />
-    <link rel="icon" href="./assets/img/favicon-elecar.png" type="image/png" />
+    <link
+      rel="icon"
+      href="./src/assets/img/favicon-elecar.png"
+      type="image/png"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
   </head>
 
   <body>
@@ -26,7 +30,7 @@
         <a href="#home" class="header__logo-content">
           <img
             class="header__logo-image"
-            src="./assets/svg/elecar-logo.svg"
+            src="./src/assets/svg/elecar-logo.svg"
             alt=""
           />
           <h1>Elecar</h1>
@@ -47,7 +51,7 @@
         <div class="header__mobile-decoration-wrapper">
           <img
             class="header__background-shape--mobile"
-            src="./assets/img/hero-shape-big-mobile.png"
+            src="./src/assets/img/hero-shape-big-mobile.png"
             alt=""
           />
         </div>
@@ -74,7 +78,7 @@
 
           <div class="car-info">
             <img
-              src="./assets/svg/electric-car-icon.svg"
+              src="./src/assets/svg/electric-car-icon.svg"
               alt
               class="hero__electric-car-icon"
             />
@@ -83,13 +87,13 @@
 
           <img
             class="hero__car-image"
-            src="./assets/img/hero-car.png"
+            src="./src/assets/img/hero-car.png"
             alt="Porsche Mission E hero car"
           />
           <!-- Mobile duplicate: hidden from screen readers to avoid double announcement -->
           <img
             class="hero__car-image--mobile"
-            src="./assets/img/hero-car-mobile.png"
+            src="./src/assets/img/hero-car-mobile.png"
             alt
             aria-hidden="true"
           />
@@ -97,17 +101,17 @@
 
         <ul class="items">
           <li class="item">
-            <img src="./assets/svg/temperature-icon.svg" alt />
+            <img src="./src/assets/svg/temperature-icon.svg" alt />
             <h2>24°</h2>
             <p>TEMPERATURE</p>
           </li>
           <li class="item">
-            <img src="./assets/svg/mileage-icon.svg" alt />
+            <img src="./src/assets/svg/mileage-icon.svg" alt />
             <h2>873</h2>
             <p>MILEAGE</p>
           </li>
           <li class="item">
-            <img src="./assets/svg/battery-icon.svg" alt />
+            <img src="./src/assets/svg/battery-icon.svg" alt />
             <h2>94%</h2>
             <p>BATTERY</p>
           </li>
@@ -115,30 +119,28 @@
 
         <img
           class="hero__side-decoration"
-          src="./assets/img/hero-shape-small-alt.png"
+          src="./src/assets/img/hero-shape-small-alt.png"
           alt
         />
         <img
           class="hero__side-decoration--mobile"
-          src="./assets/img/hero-shape-small-mobile.png"
+          src="./src/assets/img/hero-shape-small-mobile.png"
           alt
         />
 
         <div class="hero__ring-container">
           <img
-            src="./assets/svg/hero-ring-inner.svg"
+            src="./src/assets/svg/hero-ring-inner.svg"
             alt
             class="hero__ring--inner"
           />
           <img
-            src="./assets/svg/hero-ring-outer.svg"
+            src="./src/assets/svg/hero-ring-outer.svg"
             alt
             class="hero__ring--outer"
           />
           <p class="hero__ring-label">START</p>
         </div>
-
-        
       </section>
 
       <!-- About -->
@@ -146,18 +148,18 @@
         <div class="about-images">
           <img
             class="about__interior-image"
-            src="./assets/img/about-interior.png"
+            src="./src/assets/img/about-interior.png"
             alt="Interior of an electric car"
           />
           <img
             class="about__interior-image--mobile"
-            src="./assets/img/about-interior-mobile.png"
+            src="./src/assets/img/about-interior-mobile.png"
             alt
             aria-hidden="true"
           />
           <img
             class="about__stat-card-image"
-            src="./assets/img/about-overlay-card.png"
+            src="./src/assets/img/about-overlay-card.png"
             alt
           />
 
@@ -179,7 +181,7 @@
 
         <img
           class="about__background-decoration"
-          src="./assets/img/hero-shape-small.png"
+          src="./src/assets/img/hero-shape-small.png"
           alt
         />
       </section>
@@ -190,295 +192,224 @@
           Choose Your Electric Car Of The Porsche Brand
         </h2>
 
-        <div class="cars">
-          <article class="car-card">
-            <h3>Porsche</h3>
-            <p>Turbo S</p>
-            <img
-              class="car-card__brand-image"
-              src="./assets/img/porsche-badge.png"
-              alt="Porsche Turbo S"
-            />
-            <div class="car-specs">
-              <div class="spec">
-                <img src="./assets/svg/acceleration-icon.svg" alt />
-                <p>3.7 Sec</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/speed-icon.svg" alt />
-                <p>356 Km/h</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/power-icon.svg" alt />
-                <p>Electric</p>
-              </div>
+        <div class="swiper cars-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <article class="car-card">
+                <h3>Porsche</h3>
+                <p class="car-card__model">Turbo S</p>
+                <img
+                  class="car-card__brand-image"
+                  src="./src/assets/img/porsche-badge.png"
+                  alt="Porsche Turbo S"
+                />
+                <ul class="car-specs">
+                  <li class="spec">
+                    <img
+                      src="./src/assets/svg/acceleration-icon.svg"
+                      alt=""
+                    /><span>3.7 Sec</span>
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/speed-icon.svg" alt="" /><span
+                      >356 Km/h</span
+                    >
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/power-icon.svg" alt="" /><span
+                      >Electric</span
+                    >
+                  </li>
+                </ul>
+                <div class="car-footer">
+                  <p class="car-price">$175,900</p>
+                  <a
+                    class="car-footer__btn"
+                    href="#"
+                    aria-label="View details for Porsche Turbo S"
+                  >
+                    <img src="./src/assets/svg/cart-icon.svg" alt="" />
+                  </a>
+                </div>
+              </article>
             </div>
-            <div class="car-footer">
-              <p class="car-price">$175,900</p>
-              <a href="#" aria-label="View details for Porsche Turbo S">
-                <img src="./assets/svg/arrow-right-icon.svg" alt />
-              </a>
-            </div>
-          </article>
 
-          <article class="car-card">
-            <h3>Porsche</h3>
-            <p>Turbo S</p>
-            <img
-              class="car-card__brand-image"
-              src="./assets/img/porsche-badge.png"
-              alt="Porsche Turbo S"
-            />
-            <div class="car-specs">
-              <div class="spec">
-                <img src="./assets/svg/acceleration-icon.svg" alt />
-                <p>3.7 Sec</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/speed-icon.svg" alt />
-                <p>356 Km/h</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/power-icon.svg" alt />
-                <p>Electric</p>
-              </div>
+            <div class="swiper-slide">
+              <article class="car-card">
+                <h3>Porsche</h3>
+                <p class="car-card__model">Taycan</p>
+                <img
+                  class="car-card__brand-image"
+                  src="./src/assets/img/porsche-taycan.png"
+                  alt="Porsche Taycan"
+                />
+                <ul class="car-specs">
+                  <li class="spec">
+                    <img
+                      src="./src/assets/svg/acceleration-icon.svg"
+                      alt=""
+                    /><span>3.7 Sec</span>
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/speed-icon.svg" alt="" /><span
+                      >356 Km/h</span
+                    >
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/power-icon.svg" alt="" /><span
+                      >Electric</span
+                    >
+                  </li>
+                </ul>
+                <div class="car-footer">
+                  <p class="car-price">$114,900</p>
+                  <a
+                    class="car-footer__btn"
+                    href="#"
+                    aria-label="View details for Porsche Taycan"
+                  >
+                    <img src="./src/assets/svg/cart-icon.svg" alt="" />
+                  </a>
+                </div>
+              </article>
             </div>
-            <div class="car-footer">
-              <p class="car-price">$175,900</p>
-              <a href="#" aria-label="View details for Porsche Turbo S">
-                <img src="./assets/svg/arrow-right-icon.svg" alt />
-              </a>
-            </div>
-          </article>
 
-          <article class="car-card">
-            <h3>Porsche</h3>
-            <p>Turbo S</p>
-            <img
-              class="car-card__brand-image"
-              src="./assets/img/porsche-badge.png"
-              alt="Porsche Turbo S"
-            />
-            <div class="car-specs">
-              <div class="spec">
-                <img src="./assets/svg/acceleration-icon.svg" alt />
-                <p>3.7 Sec</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/speed-icon.svg" alt />
-                <p>356 Km/h</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/power-icon.svg" alt />
-                <p>Electric</p>
-              </div>
+            <div class="swiper-slide">
+              <article class="car-card">
+                <h3>Porsche</h3>
+                <p class="car-card__model">Turbo S Cross</p>
+                <img
+                  class="car-card__brand-image"
+                  src="./src/assets/img/porsche-turbo-s-cross.png"
+                  alt="Porsche Turbo S Cross"
+                />
+                <ul class="car-specs">
+                  <li class="spec">
+                    <img
+                      src="./src/assets/svg/acceleration-icon.svg"
+                      alt=""
+                    /><span>3.7 Sec</span>
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/speed-icon.svg" alt="" /><span
+                      >356 Km/h</span
+                    >
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/power-icon.svg" alt="" /><span
+                      >Electric</span
+                    >
+                  </li>
+                </ul>
+                <div class="car-footer">
+                  <p class="car-price">$175,900</p>
+                  <a
+                    class="car-footer__btn"
+                    href="#"
+                    aria-label="View details for Porsche Turbo S Cross"
+                  >
+                    <img src="./src/assets/svg/cart-icon.svg" alt="" />
+                  </a>
+                </div>
+              </article>
             </div>
-            <div class="car-footer">
-              <p class="car-price">$175,900</p>
-              <a href="#" aria-label="View details for Porsche Turbo S">
-                <img src="./assets/svg/arrow-right-icon.svg" alt />
-              </a>
-            </div>
-          </article>
 
-          <article class="car-card">
-            <h3>Porsche</h3>
-            <p>Turbo S</p>
-            <img
-              class="car-card__brand-image"
-              src="./assets/img/porsche-badge.png"
-              alt="Porsche Turbo S"
-            />
-            <div class="car-specs">
-              <div class="spec">
-                <img src="./assets/svg/acceleration-icon.svg" alt />
-                <p>3.7 Sec</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/speed-icon.svg" alt />
-                <p>356 Km/h</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/power-icon.svg" alt />
-                <p>Electric</p>
-              </div>
+            <div class="swiper-slide">
+              <article class="car-card">
+                <h3>Porsche</h3>
+                <p class="car-card__model">Cayman</p>
+                <img
+                  class="car-card__brand-image"
+                  src="./src/assets/img/porsche-cayman.png"
+                  alt="Porsche Cayman"
+                />
+                <ul class="car-specs">
+                  <li class="spec">
+                    <img
+                      src="./src/assets/svg/acceleration-icon.svg"
+                      alt=""
+                    /><span>3.7 Sec</span>
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/speed-icon.svg" alt="" /><span
+                      >356 Km/h</span
+                    >
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/power-icon.svg" alt="" /><span
+                      >Electric</span
+                    >
+                  </li>
+                </ul>
+                <div class="car-footer">
+                  <p class="car-price">$128,900</p>
+                  <a
+                    class="car-footer__btn"
+                    href="#"
+                    aria-label="View details for Porsche Cayman"
+                  >
+                    <img src="./src/assets/svg/cart-icon.svg" alt="" />
+                  </a>
+                </div>
+              </article>
             </div>
-            <div class="car-footer">
-              <p class="car-price">$175,900</p>
-              <a href="#" aria-label="View details for Porsche Turbo S">
-                <img src="./assets/svg/arrow-right-icon.svg" alt />
-              </a>
-            </div>
-          </article>
 
-          <article class="car-card">
-            <h3>Porsche</h3>
-            <p>Turbo S</p>
-            <img
-              class="car-card__brand-image"
-              src="./assets/img/porsche-badge.png"
-              alt="Porsche Turbo S"
-            />
-            <div class="car-specs">
-              <div class="spec">
-                <img src="./assets/svg/acceleration-icon.svg" alt />
-                <p>3.7 Sec</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/speed-icon.svg" alt />
-                <p>356 Km/h</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/power-icon.svg" alt />
-                <p>Electric</p>
-              </div>
+            <div class="swiper-slide">
+              <article class="car-card">
+                <h3>Porsche</h3>
+                <p class="car-card__model">Boxster 718</p>
+                <img
+                  class="car-card__brand-image"
+                  src="./src/assets/img/porsche-boxster-718.png"
+                  alt="Porsche Boxster 718"
+                />
+                <ul class="car-specs">
+                  <li class="spec">
+                    <img
+                      src="./src/assets/svg/acceleration-icon.svg"
+                      alt=""
+                    /><span>3.7 Sec</span>
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/speed-icon.svg" alt="" /><span
+                      >356 Km/h</span
+                    >
+                  </li>
+                  <li class="spec">
+                    <img src="./src/assets/svg/power-icon.svg" alt="" /><span
+                      >Electric</span
+                    >
+                  </li>
+                </ul>
+                <div class="car-footer">
+                  <p class="car-price">$125,900</p>
+                  <a
+                    class="car-footer__btn"
+                    href="#"
+                    aria-label="View details for Porsche Boxster 718"
+                  >
+                    <img src="./src/assets/svg/cart-icon.svg" alt="" />
+                  </a>
+                </div>
+              </article>
             </div>
-            <div class="car-footer">
-              <p class="car-price">$175,900</p>
-              <a href="#" aria-label="View details for Porsche Turbo S">
-                <img src="./assets/svg/arrow-right-icon.svg" alt />
-              </a>
-            </div>
-          </article>
+          </div>
 
-          <article class="car-card">
-            <h3>Porsche</h3>
-            <p>Taycan</p>
-            <img
-              class="car-card__brand-image"
-              src="./assets/img/porsche-taycan.png"
-              alt="Porsche Taycan"
-            />
-            <div class="car-specs">
-              <div class="spec">
-                <img src="./assets/svg/acceleration-icon.svg" alt />
-                <p>3.7 Sec</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/speed-icon.svg" alt />
-                <p>356 Km/h</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/power-icon.svg" alt />
-                <p>Electric</p>
-              </div>
-            </div>
-            <div class="car-footer">
-              <p class="car-price">$114,900</p>
-              <a href="#" aria-label="View details for Porsche Taycan">
-                <img src="./assets/svg/arrow-right-icon.svg" alt />
-              </a>
-            </div>
-          </article>
-
-          <article class="car-card">
-            <h3>Porsche</h3>
-            <p>Turbo S Cross</p>
-            <img
-              class="car-card__brand-image"
-              src="./assets/img/porsche-turbo-s-cross.png"
-              alt="Porsche Turbo S Cross"
-            />
-            <div class="car-specs">
-              <div class="spec">
-                <img src="./assets/svg/acceleration-icon.svg" alt />
-                <p>3.7 Sec</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/speed-icon.svg" alt />
-                <p>356 Km/h</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/power-icon.svg" alt />
-                <p>Electric</p>
-              </div>
-            </div>
-            <div class="car-footer">
-              <p class="car-price">$175,900</p>
-              <a href="#" aria-label="View details for Porsche Turbo S Cross">
-                <img src="./assets/svg/arrow-right-icon.svg" alt />
-              </a>
-            </div>
-          </article>
-
-          <article class="car-card">
-            <h3>Porsche</h3>
-            <p>Cayman</p>
-            <img
-              class="car-card__brand-image"
-              src="./assets/img/porsche-cayman.png"
-              alt="Porsche Cayman"
-            />
-            <div class="car-specs">
-              <div class="spec">
-                <img src="./assets/svg/acceleration-icon.svg" alt />
-                <p>3.7 Sec</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/speed-icon.svg" alt />
-                <p>356 Km/h</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/power-icon.svg" alt />
-                <p>Electric</p>
-              </div>
-            </div>
-            <div class="car-footer">
-              <p class="car-price">$128,900</p>
-              <a href="#" aria-label="View details for Porsche Cayman">
-                <img src="./assets/svg/arrow-right-icon.svg" alt />
-              </a>
-            </div>
-          </article>
-
-          <article class="car-card">
-            <h3>Porsche</h3>
-            <p>Boxster 718</p>
-            <img
-              class="car-card__brand-image"
-              src="./assets/img/porsche-boxster-718.png"
-              alt="Porsche Boxster 718"
-            />
-            <div class="car-specs">
-              <div class="spec">
-                <img src="./assets/svg/acceleration-icon.svg" alt />
-                <p>3.7 Sec</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/speed-icon.svg" alt />
-                <p>356 Km/h</p>
-              </div>
-              <div class="spec">
-                <img src="./assets/svg/power-icon.svg" alt />
-                <p>Electric</p>
-              </div>
-            </div>
-            <div class="car-footer">
-              <p class="car-price">$125,900</p>
-              <a href="#" aria-label="View details for Porsche Boxster 718">
-                <img src="./assets/svg/arrow-right-icon.svg" alt />
-              </a>
-            </div>
-          </article>
+          <div class="swiper-pagination"></div>
         </div>
 
         <div class="popular-features">
-          <img
-            class="popular-features__indicator"
-            src="./assets/svg/popular-indicator.svg"
-            alt="Popular features indicator"
-          />
-          <img
-            class="popular-features__image--desktop"
-            src="./assets/img/popular-features.png"
-            alt="Popular car features"
-          />
-          <img
-            class="popular-features__image--mobile"
-            src="./assets/img/popular-features-mobile.png"
-            alt
-            aria-hidden="true"
-          />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcset="./src/assets/img/popular-features-mobile.png"
+            />
+            <img
+              class="popular-features__image"
+              src="./src/assets/img/popular-features.png"
+              alt="Popular car features"
+            />
+          </picture>
         </div>
       </section>
 
@@ -491,10 +422,10 @@
         <h2 id="featured-title">Featured Luxury Cars</h2>
 
         <div class="featured-cars__filters">
-          <img src="./assets/svg/featured-filter-1.svg" alt />
-          <img src="./assets/svg/featured-filter-2.svg" alt />
-          <img src="./assets/svg/featured-filter-3.svg" alt />
-          <img src="./assets/svg/featured-filter-4.svg" alt />
+          <img src="./src/assets/svg/featured-filter-1.svg" alt />
+          <img src="./src/assets/svg/featured-filter-2.svg" alt />
+          <img src="./src/assets/svg/featured-filter-3.svg" alt />
+          <img src="./src/assets/svg/featured-filter-4.svg" alt />
         </div>
 
         <div class="boxes">
@@ -503,12 +434,12 @@
             <p class="box-card__model">Model X</p>
             <img
               class="box-card__image"
-              src="./assets/img/tesla-model-x.png"
+              src="./src/assets/img/tesla-model-x.png"
               alt="Tesla Model X"
             />
             <img
               class="box-card__background"
-              src="./assets/img/card-background-pattern.png"
+              src="./src/assets/img/card-background-pattern.png"
               alt
             />
             <div class="box-card__footer">
@@ -516,7 +447,7 @@
               <a href="#" aria-label="View details for Tesla Model X">
                 <img
                   class="box-card__icon"
-                  src="./assets/svg/arrow-right-icon.svg"
+                  src="./src/assets/svg/arrow-right-icon.svg"
                   alt
                 />
               </a>
@@ -528,12 +459,12 @@
             <p class="box-card__model">Model 3</p>
             <img
               class="box-card__image"
-              src="./assets/img/tesla-model-3.png"
+              src="./src/assets/img/tesla-model-3.png"
               alt="Tesla Model 3"
             />
             <img
               class="box-card__background"
-              src="./assets/img/card-background-pattern.png"
+              src="./src/assets/img/card-background-pattern.png"
               alt
             />
             <div class="box-card__footer">
@@ -541,7 +472,7 @@
               <a href="#" aria-label="View details for Tesla Model 3">
                 <img
                   class="box-card__icon"
-                  src="./assets/svg/arrow-right-icon.svg"
+                  src="./src/assets/svg/arrow-right-icon.svg"
                   alt
                 />
               </a>
@@ -553,12 +484,12 @@
             <p class="box-card__model">E-tron</p>
             <img
               class="box-card__image"
-              src="./assets/img/audi-e-tron.png"
+              src="./src/assets/img/audi-e-tron.png"
               alt="Audi E-tron"
             />
             <img
               class="box-card__background"
-              src="./assets/img/card-background-pattern.png"
+              src="./src/assets/img/card-background-pattern.png"
               alt
             />
             <div class="box-card__footer">
@@ -566,7 +497,7 @@
               <a href="#" aria-label="View details for Audi E-tron">
                 <img
                   class="box-card__icon"
-                  src="./assets/svg/arrow-right-icon.svg"
+                  src="./src/assets/svg/arrow-right-icon.svg"
                   alt
                 />
               </a>
@@ -578,12 +509,12 @@
             <p class="box-card__model">Boxster 987</p>
             <img
               class="box-card__image"
-              src="./assets/img/porsche-boxster-987.png"
+              src="./src/assets/img/porsche-boxster-987.png"
               alt="Porsche Boxster 987"
             />
             <img
               class="box-card__background"
-              src="./assets/img/card-background-pattern.png"
+              src="./src/assets/img/card-background-pattern.png"
               alt
             />
             <div class="box-card__footer">
@@ -591,7 +522,7 @@
               <a href="#" aria-label="View details for Porsche Boxster 987">
                 <img
                   class="box-card__icon"
-                  src="./assets/svg/arrow-right-icon.svg"
+                  src="./src/assets/svg/arrow-right-icon.svg"
                   alt
                 />
               </a>
@@ -603,12 +534,12 @@
             <p class="box-card__model">Panamera</p>
             <img
               class="box-card__image"
-              src="./assets/img/porsche-panamera.png"
+              src="./src/assets/img/porsche-panamera.png"
               alt="Porsche Panamera"
             />
             <img
               class="box-card__background"
-              src="./assets/img/card-background-pattern.png"
+              src="./src/assets/img/card-background-pattern.png"
               alt
             />
             <div class="box-card__footer">
@@ -616,7 +547,7 @@
               <a href="#" aria-label="View details for Porsche Panamera">
                 <img
                   class="box-card__icon"
-                  src="./assets/svg/arrow-right-icon.svg"
+                  src="./src/assets/svg/arrow-right-icon.svg"
                   alt
                 />
               </a>
@@ -630,12 +561,12 @@
         <div class="offer">
           <img
             class="offer__background-image"
-            src="./assets/img/subscribe-background.png"
+            src="./src/assets/img/subscribe-background.png"
             alt
           />
           <img
             class="offer__background-image--mobile"
-            src="./assets/img/subscribe-background-mobile.png"
+            src="./src/assets/img/subscribe-background-mobile.png"
             alt
           />
 
@@ -655,12 +586,12 @@
             <div class="offer__image">
               <img
                 class="offer__car-image"
-                src="./assets/img/subscribe-offer-car.png"
+                src="./src/assets/img/subscribe-offer-car.png"
                 alt="Electric car offer"
               />
               <img
                 class="offer__car-image--mobile"
-                src="./assets/img/subscribe-car-mobile.png"
+                src="./src/assets/img/subscribe-car-mobile.png"
                 alt
                 aria-hidden="true"
               />
@@ -669,12 +600,12 @@
         </div>
 
         <div class="brand-logos">
-          <img src="./assets/svg/brand-logo-1.svg" alt />
-          <img src="./assets/svg/brand-logo-2.svg" alt />
-          <img src="./assets/svg/brand-logo-3.svg" alt />
-          <img src="./assets/svg/brand-logo-4.svg" alt />
-          <img src="./assets/svg/brand-logo-5.svg" alt />
-          <img src="./assets/svg/brand-logo-6.svg" alt />
+          <img src="./src/assets/svg/brand-logo-1.svg" alt />
+          <img src="./src/assets/svg/brand-logo-2.svg" alt />
+          <img src="./src/assets/svg/brand-logo-3.svg" alt />
+          <img src="./src/assets/svg/brand-logo-4.svg" alt />
+          <img src="./src/assets/svg/brand-logo-5.svg" alt />
+          <img src="./src/assets/svg/brand-logo-6.svg" alt />
         </div>
       </section>
     </main>
@@ -684,13 +615,13 @@
     <footer class="site-end">
       <img
         class="footer__decoration--top"
-        src="./assets/img/footer-shape-bottom.png"
+        src="./src/assets/img/footer-shape-bottom.png"
         alt
       />
 
       <div class="end-container">
         <div class="brand-block">
-          <img src="./assets/svg/elecar-mark.svg" alt="Elecar brand icon" />
+          <img src="./src/assets/svg/elecar-mark.svg" alt="Elecar brand icon" />
           <p class="brand-name">Elecar</p>
         </div>
 
@@ -720,25 +651,25 @@
             <h2>Follow us</h2>
             <div class="social-group">
               <a href="#" aria-label="Elecar on Facebook">
-                <img src="./assets/svg/facebook-icon.svg" alt />
+                <img src="./src/assets/svg/facebook-icon.svg" alt />
               </a>
               <a href="#" aria-label="Elecar on LinkedIn">
-                <img src="./assets/svg/linkedin-icon.svg" alt />
+                <img src="./src/assets/svg/linkedin-icon.svg" alt />
               </a>
               <a href="#" aria-label="Elecar on Twitter">
-                <img src="./assets/svg/twitter-icon.svg" alt />
+                <img src="./src/assets/svg/twitter-icon.svg" alt />
               </a>
             </div>
           </div>
 
           <img
             class="footer__decoration--right"
-            src="./assets/img/footer-ornament-right.png"
+            src="./src/assets/img/footer-ornament-right.png"
             alt
           />
           <img
             class="footer__decoration--left"
-            src="./assets/img/footer-ornament-left.png"
+            src="./src/assets/img/footer-ornament-left.png"
             alt
           />
         </div>
@@ -746,11 +677,11 @@
 
       <img
         class="footer__decoration--bottom"
-        src="./assets/img/footer-shape-top.png"
+        src="./src/assets/img/footer-shape-top.png"
         alt
       />
     </footer>
 
-    <script type="module" src="./scripts/main.js"></script>
+    <script type="module" src="/src/scripts/main.js"></script>
   </body>
 </html>

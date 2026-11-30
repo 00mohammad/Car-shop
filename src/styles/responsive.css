@@ -21,27 +21,6 @@
    ========================================================================== */
 
 @media (max-width: 1024px) {
-  /* ----- Featured cars: horizontal scroll row ----- */
-
-  .cars {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 1rem;
-    padding: 0 2rem;
-    overflow-x: auto;
-  }
-
-  .car-card {
-    flex: 0 0 45%;
-    min-width: 20rem;
-  }
-
-  /* Cards 3 and 4 stay visible in the scroll row */
-  .car-card:nth-child(3),
-  .car-card:nth-child(4) {
-    display: block;
-  }
-
   /* ----- Section heading ----- */
 
   .text-top {
@@ -365,19 +344,10 @@
     margin-top: 1rem;
   }
 
-  /* ----- Popular / features section ----- */
-
-  /* Swap desktop image for the mobile one */
-  .popular-features__image--desktop {
-    display: none;
-  }
-
-  .popular-features__image--mobile {
-    display: block;
+  .popular-features__image {
     max-width: 100%;
     height: auto;
   }
-
   .boxes {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -388,12 +358,10 @@
     padding: 1rem;
   }
 
-  .box-card {
-    width: min(18rem, 100%);
-    margin-inline: auto;
+  .car-info {
+    margin-bottom: 3rem;
+    font-size: 0.8rem;
   }
-
-  /* ----- Featured cars: snap-scrolling carousel ----- */
 
   .text-top {
     max-width: 100%;
@@ -401,31 +369,9 @@
     padding: 1.5rem 1rem;
   }
 
-  .car-info {
-    margin-bottom: 3rem;
-    font-size: 0.8rem;
-  }
-
-  .cars {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0;
-    margin: 0;
-    padding: 1rem 0;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none; /* Firefox */
-  }
-
-  .cars::-webkit-scrollbar {
-    display: none; /* Chrome, Safari */
-  }
-
-  .car-card {
-    flex: 0 0 90%;
-    min-width: 0;
-    margin: 0 5%;
-    scroll-snap-align: center;
+  .box-card {
+    width: min(18rem, 100%);
+    margin-inline: auto;
   }
 
   /* ----- Offer section ----- */

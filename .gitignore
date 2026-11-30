@@ -12,3 +12,5 @@ Thumbs.db
 
 # Local editor settings
 .vscode/
+node_modules
+dist
