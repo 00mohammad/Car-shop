@@ -29,18 +29,19 @@
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: center;
+  padding: 72px 0px 0 0px;
 }
 
 .featured-cars h2 {
-  padding: 3rem;
+  margin: 47px 0 48px 0px;
 }
 
 .featured-cars__filters {
-  margin-left: 2rem;
-}
-
-.featured-cars__filters img {
-  margin-right: 1rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
 }
 
 /* ----- Car cards list ----- */
@@ -102,12 +103,12 @@
 .cars-swiper {
   max-width: 60rem;
   margin-inline: auto;
-  padding: 0 1rem 64px;     /* جای خالی زیر کارت‌ها */
+  padding: 0 1rem 64px; /* جای خالی زیر کارت‌ها */
   overflow: hidden;
 }
 
 .cars-swiper .swiper-pagination {
-  bottom: 16px;             /* وسط همان 64px خالی */
+  bottom: 16px; /* وسط همان 64px خالی */
 }
 
 .cars-swiper .swiper-pagination-bullet-active {
