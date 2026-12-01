@@ -123,6 +123,17 @@
   height: 1.5rem;
 }
 
+.cars-swiper .swiper-slide {
+  width: 258px;
+  height: 328px;
+}
+
+.car-card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+}
+
 /* ==========================================================================
    Box card (featured section)
    ========================================================================== */
@@ -131,9 +142,11 @@
   min-height: 312px;
   padding: 2rem 1.5rem;
   border-radius: 1.25rem;
-  background: linear-gradient(135deg, #17191c 0%, #202833 50%, #111315 100%);
-  color: var(--white-color);
   font-family: "Exo", Arial, sans-serif;
+  background-image: url("../../assets/img/card-background-pattern.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 
 /* Brand name */
@@ -151,7 +164,6 @@
   position: relative;
   z-index: 2;
   margin: 0.25rem 0 0;
-  color: #a7a9ad;
   font-size: 1rem;
 }
 

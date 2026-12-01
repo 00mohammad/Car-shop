@@ -17,13 +17,14 @@ export default function PopularCars() {
       <Swiper
         className="cars-swiper"
         modules={[Pagination, A11y]}
-        slidesPerView={1.1}
-        spaceBetween={16}
+        slidesPerView="auto"
+        spaceBetween={65}
+        slidesOffsetBefore={16}
+        slidesOffsetAfter={16}
         grabCursor
         pagination={{ clickable: true }}
         breakpoints={{
-          640: { slidesPerView: 2, spaceBetween: 20 },
-          1024: { slidesPerView: 3, spaceBetween: 20 },
+          769: { slidesOffsetBefore: 0, slidesOffsetAfter: 0 },
         }}
       >
         {cars.map((car) => (

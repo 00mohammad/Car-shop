@@ -21,7 +21,6 @@
    ========================================================================== */
 
 @media (max-width: 1024px) {
-
   /* ----- Footer: links and brand ----- */
 
   .links-wrapper {
@@ -447,6 +446,15 @@
   .footer__decoration--right {
     display: none;
   }
+
+  .cars-swiper .swiper-slide {
+    width: 228.5px;
+    height: 303px;
+  }
+
+  .car-card__brand-image {
+    height: 70px;
+  }
 }
 
 /* ==========================================================================
@@ -480,11 +488,7 @@
   }
 
   .featured-cars__filters {
-    margin-left: 1rem;
-  }
-
-  .featured-cars__filters img {
-    margin-right: 1rem;
+    gap: 1rem;
   }
 }
 

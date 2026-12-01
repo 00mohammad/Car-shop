@@ -42,6 +42,7 @@
   align-items: center;
   justify-content: center;
   flex-wrap: nowrap;
+  gap: 2rem;
 }
 
 /* ----- Car cards list ----- */
@@ -82,12 +83,13 @@
 .cars-swiper {
   max-width: 60rem;
   margin-inline: auto;
-  padding: 0 1rem 48px;
+  padding: 0 0 16px;
   overflow: hidden;
 }
 
 .cars-swiper .swiper-slide {
-  height: auto;
+  width: 258px;
+  height: 328px;
 }
 
 .cars-swiper .swiper-pagination-bullet {
@@ -103,12 +105,8 @@
 .cars-swiper {
   max-width: 60rem;
   margin-inline: auto;
-  padding: 0 1rem 64px; /* جای خالی زیر کارت‌ها */
+  padding: 0 1rem 64px;
   overflow: hidden;
-}
-
-.cars-swiper .swiper-pagination {
-  bottom: 16px; /* وسط همان 64px خالی */
 }
 
 .cars-swiper .swiper-pagination-bullet-active {
