@@ -2,17 +2,17 @@
 
 A responsive electric vehicle landing page inspired by the original Elecar design. This project focuses on code organization, maintainability, and development workflow while preserving the original visual identity.
 
-The codebase uses modular HTML, CSS, and JavaScript, with a structure designed to support future development and a potential migration to React.
+The page is built with modular HTML, CSS, and JavaScript. The **Popular cars** section is implemented as a React component with a Swiper slider, and the rest of the page is still plain HTML. This is a gradual migration, one section at a time.
 
 ## Screenshots
 
 ### Desktop Preview
 
-![Car-Shop Desktop Preview](./assets/Design/desktop-wireframe.png)
+![Car-Shop Desktop Preview](./docs/Design/desktop-wireframe.png)
 
 ### Mobile Preview
 
-![Car-Shop Mobile Preview](./assets/Design/mobile-wireframe.png)
+![Car-Shop Mobile Preview](./docs/Design/mobile-wireframe.png)
 
 ## Design
 
@@ -25,60 +25,69 @@ The codebase uses modular HTML, CSS, and JavaScript, with a structure designed t
 - Interactive mobile navigation menu
 - Hero section featuring an electric vehicle and key statistics
 - About, Popular, Featured, and Special Offers sections
+- Popular cars slider built with React and Swiper (touch, drag, and pagination)
+- Data-driven car cards rendered from a single data file
 - Brand showcase and footer
 - Locally stored images and SVG icons
 - Modular CSS architecture for improved maintainability
-- JavaScript ES modules for organizing interactive functionality
 - Vite-powered development server and production builds
-- Project structure prepared for a potential future React migration
 
 ## Technologies
 
-- **HTML5** — Semantic page structure
-- **CSS3** — Flexbox, Grid, and responsive layouts
-- **JavaScript (ES Modules)** — Interactive functionality and modular code organization
-- **Vite** — Development server and production build tooling
-- **Swiper** — Slider functionality, if enabled in the current implementation
-- **Google Fonts** — Typography
-- **Git & GitHub** — Version control and project hosting
-- **GitHub Pages** — Project hosting
+- **HTML5**: Semantic page structure
+- **CSS3**: Flexbox, Grid, and responsive layouts
+- **JavaScript (ES Modules)**: Navigation and page behavior
+- **React**: Popular cars section (component-based, data-driven)
+- **Swiper**: Cars slider, installed through npm
+- **Vite**: Development server and production build tooling
+- **Google Fonts**: Typography
+- **Git & GitHub**: Version control and project hosting
+- **GitHub Pages**: Project hosting
 
 ## Project Structure
 
 ```text
 Car-shop/
-├── assets/
-│   ├── Design/
-│   ├── img/
-│   └── svg/
 ├── docs/
+│   ├── Design/
 │   ├── architecture.md
 │   └── react-migration-plan.md
-├── scripts/
-│   ├── modules/
-│   │   ├── navigation.js
-│   │   └── swiper-bundle.min.js
-│   └── main.js
-├── styles/
-│   ├── base/
-│   │   ├── global.css
-│   │   ├── reset.css
-│   │   ├── typography.css
-│   │   └── variables.css
+├── public/
+├── src/
+│   ├── assets/
+│   │   ├── img/
+│   │   ├── svg/
+│   │   └── index.js            # image and icon helpers
 │   ├── components/
-│   │   ├── buttons.css
-│   │   └── cards.css
-│   ├── layout/
-│   │   ├── footer.css
-│   │   └── header.css
-│   ├── sections/
-│   │   ├── about.css
-│   │   ├── featured.css
-│   │   ├── hero.css
-│   │   ├── offers.css
-│   │   └── popular.css
-│   ├── main.css
-│   └── responsive.css
+│   │   ├── CarCard.jsx
+│   │   └── PopularCars.jsx     # Swiper slider
+│   ├── data/
+│   │   └── cars.js
+│   ├── scripts/
+│   │   ├── modules/
+│   │   │   └── navigation.js
+│   │   └── main.js             # CSS import and navigation
+│   ├── styles/
+│   │   ├── base/
+│   │   │   ├── global.css
+│   │   │   ├── reset.css
+│   │   │   ├── typography.css
+│   │   │   └── variables.css
+│   │   ├── components/
+│   │   │   ├── buttons.css
+│   │   │   └── cards.css
+│   │   ├── layout/
+│   │   │   ├── footer.css
+│   │   │   └── header.css
+│   │   ├── sections/
+│   │   │   ├── about.css
+│   │   │   ├── featured.css
+│   │   │   ├── hero.css
+│   │   │   ├── offers.css
+│   │   │   └── popular.css
+│   │   ├── main.css
+│   │   └── responsive.css
+│   └── main.jsx                # mounts React into #popular-root
 ├── .gitignore
 ├── DEMO.md
 ├── index.html
@@ -88,7 +97,11 @@ Car-shop/
 └── vite.config.mjs
 ```
 
-> The `dist/` directory is generated during a production build and generally should not be committed to Git.
+> The `dist/` directory is generated during a production build and should not be committed to Git.
+
+## How the React Section Works
+
+`index.html` contains an empty `<div id="popular-root"></div>`. `src/main.jsx` loads the existing page scripts and styles, then mounts the `PopularCars` component into that element. Car data lives in `src/data/cars.js`, so adding a car means adding one object to that array.
 
 ## Local Development
 
@@ -143,13 +156,15 @@ Open the preview URL displayed in your terminal.
 
 The project uses Vite and is intended for repository-based GitHub Pages deployment.
 
-For a repository named `Car-shop`, the Vite configuration should use the following base path:
+For a repository named `Car-shop`, the Vite configuration uses the following base path:
 
 ```js
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   base: "/Car-shop/",
+  plugins: [react()],
 });
 ```
 
@@ -167,12 +182,11 @@ Building the project locally does not automatically publish it. GitHub Pages mus
 
 ## Future Improvements
 
-- Refine navigation behavior across screen sizes
+- Convert the remaining sections (Hero, About, Featured, Offers, Footer) to React components
+- Move the mobile navigation into a React component
 - Improve accessibility, keyboard navigation, and semantic HTML
 - Review image loading and asset optimization
-- Expand modular JavaScript functionality where needed
 - Test responsive behavior across common viewport sizes
-- Prepare reusable UI components for a potential future React migration
 
 ## Author
 
