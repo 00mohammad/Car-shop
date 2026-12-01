@@ -32,7 +32,7 @@ export default function CarCard({ car }) {
           href="#"
           aria-label={`View details for ${name}`}
         >
-          <img src={svg("cart-icon.svg")} alt="" />
+          <img src={svg("arrow-right-icon.svg")} alt="" />
         </a>
       </div>
     </article>
