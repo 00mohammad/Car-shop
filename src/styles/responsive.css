@@ -29,11 +29,6 @@
     margin-left: 0;
   }
 
-  .links-col {
-    flex: 1 1 10rem;
-    min-width: 0;
-  }
-
   .brand-text {
     max-width: 24rem;
     margin: 0;
@@ -58,7 +53,6 @@
     justify-items: center;
     justify-content: center;
     gap: 4rem;
-    margin: 54% 0 5%;
   }
 
   /* ----- Footer: decorative shapes ----- */
@@ -499,6 +493,44 @@
     padding-left: 0;
     align-items: flex-end;
   }
+
+  .brand-logos {
+    margin-top: 7rem;
+  }
+
+  .end-container {
+    padding: 0 0 0 15px;
+  }
+
+  .links-wrapper {
+    align-items: flex-start;
+  }
+
+  .links-col {
+    align-items: flex-start;
+  }
+
+  .brand-text {
+    max-width: 65%;
+  }
+
+  .footer__decorations {
+    display: flex;
+    flex-direction: column;
+    align-content: space-between;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap-reverse;
+  }
+
+  .footer__decoration--left {
+    display: block;
+    margin-right: -98px;
+  }
+
+  .footer__decoration--right {
+    display: block;
+  }
 }
 
 /* ==========================================================================
@@ -535,6 +567,25 @@
     padding-right: 0;
     padding-left: 0;
     align-items: flex-end;
+  }
+
+  .end-container {
+    padding: 0 0 0 15px;
+  }
+
+  .links-wrapper {
+    align-items: flex-start;
+  }
+  .links-col {
+    align-items: flex-start;
+  }
+
+  .brand-text {
+    max-width: 65%;
+  }
+  .footer__decoration--left {
+    display: block;
+    margin-right: -48px;
   }
 }
 

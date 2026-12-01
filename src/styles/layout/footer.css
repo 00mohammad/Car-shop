@@ -59,10 +59,10 @@
   align-items: center;
   gap: 10px;
   margin-bottom: -1%;
-  margin-left: 6%;
+  margin-left: 9%;
 }
 
-.brand-block h2 {
+.brand-block p {
   margin: 0;
   font-size: 28px;
   font-weight: 600;
@@ -89,6 +89,7 @@
 
 .links-col {
   min-width: 29%;
+  align-items: flex-start;
 }
 
 .links-col h2 {
